@@ -71,7 +71,7 @@ export function ClientSearch({
   };
 
   return (
-    <div className="w-[200px] space-y-2">
+    <div className="w-full min-w-[280px] max-w-md space-y-2">
       <div className="relative">
         <Search className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
         <Input
@@ -98,24 +98,28 @@ export function ClientSearch({
         )}
 
         {clients.length > 0 && open && (
-          <div className="absolute z-10 mt-1 w-full rounded-md border border-gray-200 bg-white p-2 shadow-lg">
+          <div className="absolute z-10 mt-1 w-full max-h-72 overflow-y-auto rounded-md border border-gray-200 bg-white p-2 shadow-lg">
             <div className="space-y-1">
-              <p className="text-sm font-medium">
+              <p className="text-sm font-medium sticky top-0 bg-white pb-1">
                 Resultados ({clients.length}):
               </p>
               <ul className="space-y-1">
                 {clients.map((client) => (
                   <div key={client.id} className="flex flex-col w-full">
-                    <div className="flex w-full flex-1 ">
-                      <div className="flex flex-col w-full  text-xs text-muted-foreground mt-1">
-                        <span className="font-medium">{client.fullName}</span>
-                        <span>ID: {client.identification}</span>
-                        <span>Tel: {client.cellphone}</span>
+                    <div className="flex w-full items-center gap-3 py-1">
+                      <div className="flex min-w-0 flex-1 flex-col text-xs text-muted-foreground">
+                        <span className="truncate font-medium text-foreground">
+                          {client.fullName}
+                        </span>
+                        <span className="truncate">
+                          ID: {client.identification} · Tel: {client.cellphone}
+                        </span>
                       </div>
 
                       {onClientSelected ? (
                         <Button
-                          className={cn(buttonVariants())}
+                          size="sm"
+                          className={cn(buttonVariants(), "shrink-0")}
                           onClick={() => onClientSelected(client)}
                         >
                           Seleccionar

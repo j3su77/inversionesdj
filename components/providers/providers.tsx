@@ -54,8 +54,10 @@ export const Providers = ({ children }: { children: React.ReactNode }) => {
           <SidebarInset className="flex flex-col flex-1 overflow-hidden w-full p-0 border-none">
             <header className="sticky top-0 flex h-16 shrink-0 items-center gap-2 border-b px-4 bg-white rounded-md shadow-sm mt-2 border mx-2">
               <SidebarTrigger className="-ml-1" />
-              <div className="flex-1 h-full flex justify-center items-center">
-                <ClientSearch onClientSelect={selectedClient} />
+              <div className="flex h-full flex-1 items-center justify-center px-4">
+                <div className="w-full max-w-md">
+                  <ClientSearch onClientSelect={selectedClient} />
+                </div>
               </div>
               <Separator orientation="vertical" className="mr-2 h-4" />
               <DatabaseBackupDialog />
